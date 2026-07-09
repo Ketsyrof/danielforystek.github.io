@@ -255,8 +255,16 @@ footer{border-top:1px solid var(--c-border);text-align:center;padding:2rem;font-
       </div>
     </div>
     <div class="demo-bottom" id="ag-out" style="min-height:60px"></div>
-    <div style="padding:1rem 1.5rem;border-top:1px solid var(--c-border)">
-      <a href="https://forystekagent.netlify.app" target="_blank" rel="noopener" id="ag-link-full" style="font-size:13px;font-weight:600;color:var(--c-accent);text-decoration:none">🚀 Pełna wersja — Agent Lab (planowanie + delegowanie zadań) →</a>
+  </div>
+</section>
+<!-- AGENT LAB DEMO -->
+<section id="agent-lab-demo">
+  <div class="section-label"><span id="lbl-alab-section">Demo — Agent Lab</span><span style="font-size:10px;font-weight:400;color:var(--c-muted)" id="lbl-alab-sub">multi-agent orchestrator</span></div>
+  <div class="demo-wrap">
+    <div class="demo-top">
+      <div class="demo-sublabel" id="alab-sublabel">PM Agent — planowanie i delegowanie zadań</div>
+      <div class="demo-subtitle" id="alab-subtitle">Agent PM planuje pracę i deleguje ją do 3 wyspecjalizowanych sub-agentów (Business Analyst → QA → Tech Writer) — każdy buduje na wyniku poprzedniego. 5 kroków widocznych na żywo.</div>
+      <a href="https://forystekagent.netlify.app" target="_blank" rel="noopener" id="alab-btn" class="demo-btn" style="display:inline-block;text-decoration:none;margin-top:4px">🚀 Otwórz Agent Lab →</a>
     </div>
   </div>
 </section>
@@ -407,6 +415,8 @@ var T = {
 'lbl-ret-sub': ['wizualizacja kohortowa','cohort visualisation'],
 'lbl-ag-section': ['Demo — Agenci i workflow','Demo — Agents & workflow'],
 'lbl-ag-sub': ['AI generuje dokumentację produktową','AI generates product documentation'],
+'lbl-alab-section': ['Demo — Agent Lab','Demo — Agent Lab'],
+'lbl-alab-sub': ['multi-agent orchestrator','multi-agent orchestrator'],
 'lbl-llm-section': ['Demo — Wiedza o modelach','Demo — LLM Knowledge'],
 'lbl-llm-sub': ['prompt engineering w praktyce','prompt engineering in practice'],
   'lbl-demo-sub': ['zbudowany w Claude Artifacts','built in Claude Artifacts'],
@@ -490,7 +500,9 @@ function switchLang() {
     'ag-run-us':       ['📋 User Story','📋 User Story'],
     'ag-run-ac':       ['✅ Kryteria akceptacji','✅ Acceptance criteria'],
     'ag-run-rn':       ['🚀 Release note','🚀 Release note'],
-    'ag-link-full':    ['🚀 Pełna wersja — Agent Lab (planowanie + delegowanie zadań) →','🚀 Full version — Agent Lab (planning + task delegation) →'],
+    'alab-sublabel':   ['PM Agent — planowanie i delegowanie zadań','PM Agent — planning & task delegation'],
+    'alab-subtitle':   ['Agent PM planuje pracę i deleguje ją do 3 wyspecjalizowanych sub-agentów (Business Analyst → QA → Tech Writer) — każdy buduje na wyniku poprzedniego. 5 kroków widocznych na żywo.','The PM Agent plans the work and delegates it to 3 specialist sub-agents (Business Analyst → QA → Tech Writer) — each building on the previous output. 5 steps visible live.'],
+    'alab-btn':        ['🚀 Otwórz Agent Lab →','🚀 Open Agent Lab →'],
     'llm-sublabel':    ['Prompt Engineering Playground','Prompt Engineering Playground'],
     'llm-subtitle':    ['Wpisz temat i porównaj jak różne techniki promptowania wpływają na jakość odpowiedzi','Enter a topic and compare how different prompting techniques affect response quality'],
     'llm-lbl-topic':   ['Temat','Topic'],
@@ -553,10 +565,10 @@ function switchLang() {
 }
 
 // Demo sections collapse
-var demoSections = ['demo', 'retention-demo', 'agents-demo', 'llm-demo'];
+var demoSections = ['demo', 'retention-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
 
 function initDemoToggles() {
-  var demoSections = ['demo', 'retention-demo', 'agents-demo', 'llm-demo'];
+  var demoSections = ['demo', 'retention-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
 
   demoSections.forEach(function(id) {
     var section = document.getElementById(id);
