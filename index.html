@@ -49,7 +49,10 @@ body.dark nav{background:rgba(17,24,39,0.92)}
 section{max-width:1100px;margin:auto;padding:2rem}
 .section-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-bottom:1.5rem;padding-bottom:.6rem;border-bottom:1px solid var(--c-border);display:flex;justify-content:space-between;align-items:center}
 .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-.ai-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:12px;padding:1rem 1.25rem}
+.ai-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:12px;padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;position:relative}
+.ai-card:hover{border-color:var(--c-accent);transform:translateY(-2px);box-shadow:0 4px 14px rgba(24,95,165,.08)}
+.ai-card .ai-arrow{position:absolute;top:1rem;right:1.1rem;font-size:14px;color:var(--c-accent);opacity:0;transition:opacity .15s}
+.ai-card:hover .ai-arrow{opacity:1}
 .ai-card-head{display:flex;align-items:center;gap:8px;margin-bottom:.6rem}
 .ai-dot{width:8px;height:8px;border-radius:50%;background:var(--c-green);flex-shrink:0}
 .ai-card h4{font-size:13px;font-weight:600;color:var(--c-text)}
@@ -178,10 +181,10 @@ footer{border-top:1px solid var(--c-border);text-align:center;padding:2rem;font-
 <section id="ai">
   <div class="section-label"><span id="lbl-ai-section">AI Workflow</span></div>
   <div class="ai-grid">
-    <div class="ai-card"><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai1t">Prototypowanie no-code</h4></div><p id="ai1b">Buduję interaktywne prototypy koncepcyjne samodzielnie w Claude Artifacts — bez angażowania developerów na etapie odkrywania.</p><span class="ai-badge">Claude Artifacts</span></div>
-    <div class="ai-card"><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai2t">Analiza danych z AI</h4></div><p id="ai2b">Piszę zapytania SQL i skrypty Python z pomocą LLM do analizy metryk produktowych i weryfikacji hipotez. Np. analiza retencji użytkowników po wdrożeniu nowej funkcji — segmentacja kohort, porównanie 30/60/90-dniowego powrotu.</p><span class="ai-badge">SQL · Python · LLM</span></div>
-    <div class="ai-card"><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai3t">Agenci i workflow</h4></div><p id="ai3b">Projektuję workflow oparte na AI do powtarzalnych zadań analitycznych i dokumentacyjnych — User Stories, release notes, analizy competitor.</p><span class="ai-badge">Claude · MCP · Copilot</span></div>
-    <div class="ai-card"><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai4t">Wiedza o modelach</h4></div><p id="ai4b">Praktyczna znajomość RAG, context window, walidacji outputów i projektowania promptów — stosuję to codziennie w pracy.</p><span class="ai-badge">RAG · prompt design · evals</span></div>
+    <div class="ai-card" onclick="openDemo('demo')" title="Zobacz demo"><span class="ai-arrow">→</span><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai1t">Prototypowanie no-code</h4></div><p id="ai1b">Buduję interaktywne prototypy koncepcyjne samodzielnie w Claude Artifacts — bez angażowania developerów na etapie odkrywania.</p><span class="ai-badge">Claude Artifacts</span></div>
+    <div class="ai-card" onclick="openDemo('retention-demo')" title="Zobacz demo"><span class="ai-arrow">→</span><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai2t">Analiza danych z AI</h4></div><p id="ai2b">Piszę zapytania SQL i skrypty Python z pomocą LLM do analizy metryk produktowych i weryfikacji hipotez — np. analiza retencji kohortowej (powrót 30/60/90-dniowy) czy segmentacja klientów metodą RFM.</p><span class="ai-badge">SQL · Python · LLM</span></div>
+    <div class="ai-card" onclick="openDemo('agents-demo')" title="Zobacz demo"><span class="ai-arrow">→</span><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai3t">Agenci i workflow</h4></div><p id="ai3b">Projektuję workflow oparte na AI — od pojedynczych zadań dokumentacyjnych (User Stories, release notes) po multi-agentową orkiestrację z planowaniem i delegowaniem zadań między wyspecjalizowanymi agentami.</p><span class="ai-badge">Claude · MCP · orchestration</span></div>
+    <div class="ai-card" onclick="openDemo('llm-demo')" title="Zobacz demo"><span class="ai-arrow">→</span><div class="ai-card-head"><div class="ai-dot"></div><h4 id="ai4t">Wiedza o modelach</h4></div><p id="ai4b">Praktyczna znajomość RAG, context window, walidacji outputów i projektowania promptów — stosuję to codziennie w pracy.</p><span class="ai-badge">RAG · prompt design · evals</span></div>
   </div>
 </section>
 
@@ -447,9 +450,9 @@ var T = {
   'ai1t':['Prototypowanie no-code','No-code prototyping'],
   'ai1b':['Buduję interaktywne prototypy koncepcyjne samodzielnie w Claude Artifacts — bez angażowania developerów na etapie odkrywania.','I build interactive concept prototypes independently in Claude Artifacts — no dev involvement needed at discovery stage.'],
   'ai2t':['Analiza danych z AI','AI-assisted data analysis'],
-  'ai2b':['Piszę zapytania SQL i skrypty Python z pomocą LLM do analizy metryk produktowych i weryfikacji hipotez. Np. analiza retencji użytkowników po wdrożeniu nowej funkcji — segmentacja kohort, porównanie 30/60/90-dniowego powrotu.','I write SQL queries and Python scripts with LLM support to analyse product metrics and validate hypotheses. E.g. user retention analysis after a feature launch — cohort segmentation, 30/60/90-day return rates.'],
+  'ai2b':['Piszę zapytania SQL i skrypty Python z pomocą LLM do analizy metryk produktowych i weryfikacji hipotez — np. analiza retencji kohortowej (powrót 30/60/90-dniowy) czy segmentacja klientów metodą RFM.','I write SQL queries and Python scripts with LLM support to analyse product metrics and validate hypotheses — e.g. cohort retention analysis (30/60/90-day return) or RFM customer segmentation.'],
   'ai3t':['Agenci i workflow','Agents & workflows'],
-  'ai3b':['Projektuję workflow oparte na AI do powtarzalnych zadań analitycznych i dokumentacyjnych — User Stories, release notes, analizy competitor.','I design AI-based workflows for repetitive analytical and documentation tasks — User Stories, release notes, competitor analyses.'],
+  'ai3b':['Projektuję workflow oparte na AI — od pojedynczych zadań dokumentacyjnych (User Stories, release notes) po multi-agentową orkiestrację z planowaniem i delegowaniem zadań między wyspecjalizowanymi agentami.','I design AI-based workflows — from single documentation tasks (User Stories, release notes) to multi-agent orchestration with planning and task delegation across specialist agents.'],
   'ai4t':['Wiedza o modelach','LLM knowledge'],
   'ai4b':['Praktyczna znajomość RAG, context window, walidacji outputów i projektowania promptów — stosuję to codziennie w pracy.','Practical knowledge of RAG, context windows, output validation and prompt engineering — applied daily in real work.'],
   'lbl-exp-section':['Doświadczenie','Experience'],
@@ -595,6 +598,15 @@ function switchLang() {
 
 // Demo sections collapse
 var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
+
+// Scroll to a demo section and expand it (used by AI Workflow cards)
+function openDemo(id) {
+  var section = document.getElementById(id);
+  if(!section) return;
+  var btn = section.querySelector('button.toggle-all[data-id="'+id+'"]');
+  if(btn && btn.getAttribute('data-open') !== 'true') btn.click();
+  section.scrollIntoView({behavior:'smooth', block:'start'});
+}
 
 function initDemoToggles() {
   var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
