@@ -236,6 +236,27 @@ footer{border-top:1px solid var(--c-border);text-align:center;padding:2rem;font-
     <div class="demo-bottom" id="ret-out"></div>
   </div>
 </section>
+<!-- RFM DEMO -->
+<section id="rfm-demo">
+  <div class="section-label"><span id="lbl-rfm-section">Demo — Segmentacja klientów RFM</span><span style="font-size:10px;font-weight:400;color:var(--c-muted)" id="lbl-rfm-sub">Recency · Frequency · Monetary</span></div>
+  <div class="demo-wrap">
+    <div class="demo-top">
+      <div class="demo-sublabel" id="rfm-sublabel">RFM segmentation</div>
+      <div class="demo-subtitle" id="rfm-subtitle">Na przykładowym zbiorze 24 klientów narzędzie liczy Recency, Frequency i Monetary, przydziela punkty 1–5 i grupuje klientów w segmenty. Następnie wybierz segment i wygeneruj rekomendacje działań (AI).</div>
+      <div class="demo-inputs" style="grid-template-columns:1fr">
+        <label id="rfm-lbl-segment">Segment do rekomendacji
+          <select id="rfm-segment"><option value="" id="rfm-opt0">— najpierw oblicz segmentację —</option></select>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <button class="demo-btn" id="rfm-run" onclick="runRFM()" style="font-size:13px;padding:8px 16px">📊 Oblicz segmentację</button>
+        <button class="demo-btn" id="rfm-ai" onclick="runRFMRecommend()" style="font-size:13px;padding:8px 16px;background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-border)">🤖 Rekomendacje AI</button>
+      </div>
+    </div>
+    <div class="demo-bottom" id="rfm-out" style="min-height:40px"></div>
+    <div id="rfm-ai-out"></div>
+  </div>
+</section>
 <!-- AGENTS DEMO -->
 <section id="agents-demo">
   <div class="section-label"><span id="lbl-ag-section">Demo — Agenci i workflow</span><span style="font-size:10px;font-weight:400;color:var(--c-muted)" id="lbl-ag-sub">AI generuje dokumentację produktową</span></div>
@@ -413,6 +434,8 @@ var T = {
   'lbl-demo-sub': ['zbudowany w Claude Artifacts','built in Claude Artifacts'],
 'lbl-ret-section': ['Demo — Analiza retencji użytkowników','Demo — User Retention Analysis'],
 'lbl-ret-sub': ['wizualizacja kohortowa','cohort visualisation'],
+'lbl-rfm-section': ['Demo — Segmentacja klientów RFM','Demo — RFM customer segmentation'],
+'lbl-rfm-sub': ['Recency · Frequency · Monetary','Recency · Frequency · Monetary'],
 'lbl-ag-section': ['Demo — Agenci i workflow','Demo — Agents & workflow'],
 'lbl-ag-sub': ['AI generuje dokumentację produktową','AI generates product documentation'],
 'lbl-alab-section': ['Demo — Agent Lab','Demo — Agent Lab'],
@@ -494,6 +517,12 @@ function switchLang() {
     'ret-opt5':        ['Nowi użytkownicy','New users'],
     'ret-opt6':        ['Powracający','Returning users'],
     'ret-run':         ['Generuj analizę →','Generate analysis →'],
+    'rfm-sublabel':    ['Segmentacja RFM','RFM segmentation'],
+    'rfm-subtitle':    ['Na przykładowym zbiorze 24 klientów narzędzie liczy Recency, Frequency i Monetary, przydziela punkty 1–5 i grupuje klientów w segmenty. Następnie wybierz segment i wygeneruj rekomendacje działań (AI).','On a sample set of 24 clients the tool computes Recency, Frequency and Monetary, assigns 1–5 scores and groups clients into segments. Then pick a segment and generate action recommendations (AI).'],
+    'rfm-lbl-segment': ['Segment do rekomendacji','Segment for recommendations'],
+    'rfm-opt0':        ['— najpierw oblicz segmentację —','— compute segmentation first —'],
+    'rfm-run':         ['📊 Oblicz segmentację','📊 Compute segmentation'],
+    'rfm-ai':          ['🤖 Rekomendacje AI','🤖 AI recommendations'],
     'ag-sublabel':     ['AI Documentation Workflow','AI Documentation Workflow'],
     'ag-subtitle':     ['Wpisz nazwę funkcji produktowej — AI wygeneruje User Story, kryteria akceptacji i release note','Enter a product feature name — AI will generate a User Story, acceptance criteria and release note'],
     'ag-lbl-feature':  ['Nazwa funkcji','Feature name'],
@@ -565,10 +594,10 @@ function switchLang() {
 }
 
 // Demo sections collapse
-var demoSections = ['demo', 'retention-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
+var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
 
 function initDemoToggles() {
-  var demoSections = ['demo', 'retention-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
+  var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
 
   demoSections.forEach(function(id) {
     var section = document.getElementById(id);
@@ -779,6 +808,166 @@ function runRetention() {
     +'<div style="margin-top:1rem;padding:12px 14px;background:var(--c-green-light);border-radius:10px;font-size:13px;color:var(--c-green);border-left:3px solid var(--c-green)">💡 '+insightLabel+'</div>';
   document.getElementById('ret-out').innerHTML = html;
 }
+
+// ---- RFM segmentation demo ----
+var RFM_CUSTOMERS = [
+  {n:'Anna K.',    r:5,   f:28, m:24500},
+  {n:'Marek W.',   r:12,  f:22, m:18900},
+  {n:'Julia S.',   r:8,   f:19, m:15200},
+  {n:'Tomasz L.',  r:20,  f:24, m:21000},
+  {n:'Ewa N.',     r:15,  f:16, m:9800},
+  {n:'Piotr Z.',   r:3,   f:14, m:11200},
+  {n:'Kasia M.',   r:30,  f:12, m:8400},
+  {n:'Rafał D.',   r:9,   f:9,  m:6100},
+  {n:'Magda B.',   r:25,  f:8,  m:5200},
+  {n:'Adam P.',    r:6,   f:5,  m:3900},
+  {n:'Ola T.',     r:11,  f:4,  m:2800},
+  {n:'Bartek J.',  r:4,   f:2,  m:1500},
+  {n:'Natalia R.', r:7,   f:1,  m:900},
+  {n:'Grzegorz F.',r:2,   f:1,  m:1200},
+  {n:'Michał C.',  r:120, f:15, m:13800},
+  {n:'Iwona G.',   r:150, f:11, m:7600},
+  {n:'Paweł H.',   r:95,  f:9,  m:6800},
+  {n:'Dorota A.',  r:200, f:6,  m:4100},
+  {n:'Sławek K.',  r:180, f:4,  m:2600},
+  {n:'Beata W.',   r:260, f:3,  m:1900},
+  {n:'Krzysztof O.',r:310,f:2,  m:1400},
+  {n:'Monika L.',  r:280, f:2,  m:1100},
+  {n:'Łukasz S.',  r:365, f:1,  m:600},
+  {n:'Agata M.',   r:340, f:1,  m:800}
+];
+
+var RFM_SEGMENTS = {
+  champions:   {pl:'Champions',            en:'Champions',            bg:'#E1F5EE', fg:'#0F6E56', ic:'🏆'},
+  loyal:       {pl:'Lojalni',              en:'Loyal',                bg:'#E6F1FB', fg:'#185FA5', ic:'💙'},
+  potential:   {pl:'Potencjalni lojalni',  en:'Potential loyalists',  bg:'#EEF2FF', fg:'#4338CA', ic:'🌱'},
+  newcust:     {pl:'Nowi klienci',         en:'New customers',        bg:'#FEF3C7', fg:'#92400E', ic:'✨'},
+  atrisk:      {pl:'Zagrożeni',            en:'At risk',              bg:'#FEE2E2', fg:'#B91C1C', ic:'⚠️'},
+  hibernating: {pl:'Uśpieni',              en:'Hibernating',          bg:'#F3F4F6', fg:'#6B7280', ic:'😴'}
+};
+
+var rfmComputed = null;
+
+function rfmQuintiles(arr, higherIsBetter) {
+  var idx = arr.map(function(v,i){ return {v:v,i:i}; });
+  idx.sort(function(a,b){ return higherIsBetter ? a.v-b.v : b.v-a.v; });
+  var n = idx.length, scores = new Array(n);
+  idx.forEach(function(o,rank){
+    var s = Math.floor(rank / (n/5)) + 1;
+    if(s>5) s=5;
+    scores[o.i] = s;
+  });
+  return scores;
+}
+
+function rfmClassify(r,f) {
+  if(r>=4 && f>=4) return 'champions';
+  if(f>=4)         return 'loyal';
+  if(r>=4 && f<=1) return 'newcust';
+  if(r>=3 && f>=2) return 'potential';
+  if(r<=2 && f>=3) return 'atrisk';
+  return 'hibernating';
+}
+
+function computeRFM() {
+  var rS = rfmQuintiles(RFM_CUSTOMERS.map(function(c){return c.r;}), false);
+  var fS = rfmQuintiles(RFM_CUSTOMERS.map(function(c){return c.f;}), true);
+  var mS = rfmQuintiles(RFM_CUSTOMERS.map(function(c){return c.m;}), true);
+  return RFM_CUSTOMERS.map(function(c,i){
+    var seg = rfmClassify(rS[i], fS[i]);
+    return Object.assign({}, c, {R:rS[i], F:fS[i], M:mS[i], seg:seg});
+  });
+}
+
+function runRFM() {
+  var en = isEN;
+  rfmComputed = computeRFM();
+  var rows = rfmComputed.slice().sort(function(a,b){
+    return (b.R+b.F+b.M)-(a.R+a.F+a.M);
+  }).map(function(c){
+    var s = RFM_SEGMENTS[c.seg];
+    var badge = '<span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:'+s.bg+';color:'+s.fg+';white-space:nowrap">'+s.ic+' '+(en?s.en:s.pl)+'</span>';
+    return '<tr style="border-bottom:1px solid var(--c-border)">'
+      +'<td style="padding:8px 10px;font-size:13px;font-weight:500;color:var(--c-text)">'+c.n+'</td>'
+      +'<td style="padding:8px 10px;text-align:center;font-size:12px;color:var(--c-muted)">'+c.r+'</td>'
+      +'<td style="padding:8px 10px;text-align:center;font-size:12px;color:var(--c-muted)">'+c.f+'</td>'
+      +'<td style="padding:8px 10px;text-align:center;font-size:12px;color:var(--c-muted)">'+c.m.toLocaleString('pl-PL')+'</td>'
+      +'<td style="padding:8px 10px;text-align:center;font-size:12px;font-weight:600;color:var(--c-accent)">'+c.R+c.F+c.M+'</td>'
+      +'<td style="padding:8px 10px">'+badge+'</td>'
+      +'</tr>';
+  }).join('');
+
+  var totalM = rfmComputed.reduce(function(s,c){return s+c.m;},0);
+  var agg = {};
+  rfmComputed.forEach(function(c){
+    if(!agg[c.seg]) agg[c.seg] = {count:0, m:0};
+    agg[c.seg].count++; agg[c.seg].m += c.m;
+  });
+  var order = ['champions','loyal','potential','newcust','atrisk','hibernating'];
+  var cards = order.filter(function(k){return agg[k];}).map(function(k){
+    var s = RFM_SEGMENTS[k], a = agg[k];
+    var pct = Math.round(a.m/totalM*100);
+    return '<div style="flex:1;min-width:120px;background:'+s.bg+';border-radius:10px;padding:10px 12px">'
+      +'<div style="font-size:12px;font-weight:700;color:'+s.fg+';margin-bottom:3px">'+s.ic+' '+(en?s.en:s.pl)+'</div>'
+      +'<div style="font-size:11px;color:'+s.fg+';opacity:.85">'+a.count+' '+(en?'clients':'klientów')+' · '+pct+'% '+(en?'revenue':'przychodu')+'</div>'
+      +'</div>';
+  }).join('');
+
+  var ths = en
+    ? ['Client','Recency (days)','Frequency','Monetary (PLN)','RFM','Segment']
+    : ['Klient','Recency (dni)','Frequency','Monetary (zł)','RFM','Segment'];
+  var html = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">'+cards+'</div>'
+    +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:520px">'
+    +'<thead><tr style="border-bottom:2px solid var(--c-border)">'
+    + ths.map(function(t,i){ return '<th style="padding:8px 10px;text-align:'+(i===0||i===5?'left':'center')+';font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--c-muted);white-space:nowrap">'+t+'</th>'; }).join('')
+    +'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  document.getElementById('rfm-out').innerHTML = html;
+
+  // populate segment dropdown
+  var sel = document.getElementById('rfm-segment');
+  sel.innerHTML = order.filter(function(k){return agg[k];}).map(function(k){
+    var s = RFM_SEGMENTS[k];
+    return '<option value="'+k+'">'+s.ic+' '+(en?s.en:s.pl)+' ('+agg[k].count+')</option>';
+  }).join('');
+}
+
+function runRFMRecommend() {
+  if(!rfmComputed) runRFM();
+  var en = isEN;
+  var seg = document.getElementById('rfm-segment').value;
+  if(!seg) return;
+  var members = rfmComputed.filter(function(c){return c.seg===seg;});
+  if(!members.length) return;
+  var s = RFM_SEGMENTS[seg];
+  var avg = function(arr){ return Math.round(arr.reduce(function(a,b){return a+b;},0)/arr.length); };
+  var avgR = avg(members.map(function(c){return c.r;}));
+  var avgF = avg(members.map(function(c){return c.f;}));
+  var avgM = avg(members.map(function(c){return c.m;}));
+
+  var out = document.getElementById('rfm-ai-out');
+  out.innerHTML = '<div style="padding:1rem 0"><p style="color:var(--c-muted);font-size:13px">⏳ '+(en?'Generating recommendations...':'Generuję rekomendacje...')+'</p></div>';
+
+  var prompt = en
+    ? 'You are a CRM/growth analyst. For an RFM customer segment "'+s.en+'" ('+members.length+' clients; average recency '+avgR+' days since last purchase, average '+avgF+' orders, average monetary value '+avgM+' PLN), propose 3 concrete marketing/retention actions. For each: action + short rationale. Be specific and practical. Plain text, no markdown headers.'
+    : 'Jesteś analitykiem CRM/growth. Dla segmentu klientów RFM "'+s.pl+'" ('+members.length+' klientów; średnia recency '+avgR+' dni od ostatniego zakupu, średnio '+avgF+' zamówień, średnia wartość '+avgM+' zł) zaproponuj 3 konkretne działania marketingowe/retencyjne. Dla każdego: działanie + krótkie uzasadnienie. Konkretnie i praktycznie. Zwykły tekst, bez nagłówków markdown.';
+
+  fetch('/.netlify/functions/chat', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ systemKey:'pm_analysis', messages:[{role:'user', content:prompt}] })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    var reply = data.content && data.content[0] ? data.content[0].text : '—';
+    out.innerHTML = '<div style="padding:1rem 0">'
+      +'<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:'+s.fg+';margin-bottom:.75rem">'+s.ic+' '+(en?s.en:s.pl)+' — '+(en?'AI recommendations':'rekomendacje AI')+'</div>'
+      +'<div style="font-size:13px;color:var(--c-text);line-height:1.7;white-space:pre-wrap">'+reply+'</div>'
+      +'</div>';
+  })
+  .catch(function(){
+    out.innerHTML = '<p style="color:#E24B4A;font-size:13px;padding:1rem 0">'+(en?'Something went wrong. Try again.':'Coś poszło nie tak. Spróbuj ponownie.')+'</p>';
+  });
+}
+
 function doDemo() {
   var w=parseFloat(document.getElementById('d-weight').value)||2;
   var dest=document.getElementById('d-dest').value;
@@ -898,6 +1087,7 @@ document.getElementById('lang-toggle').onclick=function(){
   switchLang();
   var db=document.getElementById('demo-body');
   if(db&&db.style.display!=='none') doDemo();
+  if(rfmComputed) runRFM();
 };
 </script>
 </body>
