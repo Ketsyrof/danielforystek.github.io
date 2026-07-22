@@ -292,35 +292,6 @@ footer{border-top:1px solid var(--c-border);text-align:center;padding:2rem;font-
     </div>
   </div>
 </section>
-<!-- LLM DEMO -->
-<section id="llm-demo">
-  <div class="section-label"><span id="lbl-llm-section">Demo — Wiedza o modelach</span><span style="font-size:10px;font-weight:400;color:var(--c-muted)" id="lbl-llm-sub">prompt engineering w praktyce</span></div>
-  <div class="demo-wrap">
-    <div class="demo-top">
-      <div class="demo-sublabel" id="llm-sublabel">Prompt Engineering Playground</div>
-      <div class="demo-subtitle" id="llm-subtitle">Wpisz temat i porównaj jak różne techniki promptowania wpływają na jakość odpowiedzi</div>
-      <div class="demo-inputs" style="grid-template-columns:1fr 1fr">
-        <label id="llm-lbl-topic">Temat
-          <input type="text" id="llm-topic" placeholder="np. analiza churnu klientów" style="font-size:13px;padding:8px 12px;border:1px solid var(--c-border);border-radius:8px;background:var(--c-bg);color:var(--c-text);font-family:inherit;width:100%">
-        </label>
-        <label id="llm-lbl-tech">Technika promptowania
-          <select id="llm-tech">
-            <option value="basic" id="llm-opt1">🔴 Podstawowy (słaby)</option>
-            <option value="context" id="llm-opt2">🟡 Z kontekstem</option>
-            <option value="examples" id="llm-opt3">🟢 Z przykładami</option>
-            <option value="cot" id="llm-opt4">🔵 Chain-of-Thought</option>
-          </select>
-        </label>
-      </div>
-      <button class="demo-btn" id="llm-run" onclick="runLLMDemo()">Wyślij prompt →</button>
-    </div>
-    <div id="llm-prompt-preview" style="padding:0 1.5rem;display:none">
-      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted);margin-bottom:6px" id="llm-prompt-label">Prompt wysłany do modelu:</div>
-      <div id="llm-prompt-text" style="font-size:12px;color:var(--c-muted);background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:10px 14px;line-height:1.6;font-family:monospace;white-space:pre-wrap"></div>
-    </div>
-    <div class="demo-bottom" id="llm-out" style="min-height:60px"></div>
-  </div>
-</section>
 <!-- EXP -->
 <section id="exp">
   <div class="section-label">
@@ -443,8 +414,6 @@ var T = {
 'lbl-ag-sub': ['AI generuje dokumentację produktową','AI generates product documentation'],
 'lbl-alab-section': ['Demo — Agent Lab','Demo — Agent Lab'],
 'lbl-alab-sub': ['multi-agent orchestrator','multi-agent orchestrator'],
-'lbl-llm-section': ['Demo — Wiedza o modelach','Demo — LLM Knowledge'],
-'lbl-llm-sub': ['prompt engineering w praktyce','prompt engineering in practice'],
   'lbl-demo-sub': ['zbudowany w Claude Artifacts','built in Claude Artifacts'],
   'lbl-chat-section': ['Zadaj mi pytanie','Ask me a question'],
   'ai1t':['Prototypowanie no-code','No-code prototyping'],
@@ -534,16 +503,7 @@ function switchLang() {
     'ag-run-rn':       ['🚀 Release note','🚀 Release note'],
     'alab-sublabel':   ['PM Agent — planowanie i delegowanie zadań','PM Agent — planning & task delegation'],
     'alab-subtitle':   ['Agent PM planuje pracę i deleguje ją do 3 wyspecjalizowanych sub-agentów (Business Analyst → QA → Tech Writer) — każdy buduje na wyniku poprzedniego. 5 kroków widocznych na żywo.','The PM Agent plans the work and delegates it to 3 specialist sub-agents (Business Analyst → QA → Tech Writer) — each building on the previous output. 5 steps visible live.'],
-    'alab-btn':        ['🚀 Otwórz Agent Lab →','🚀 Open Agent Lab →'],
-    'llm-sublabel':    ['Prompt Engineering Playground','Prompt Engineering Playground'],
-    'llm-subtitle':    ['Wpisz temat i porównaj jak różne techniki promptowania wpływają na jakość odpowiedzi','Enter a topic and compare how different prompting techniques affect response quality'],
-    'llm-lbl-topic':   ['Temat','Topic'],
-    'llm-lbl-tech':    ['Technika promptowania','Prompting technique'],
-    'llm-opt1':        ['🔴 Podstawowy (słaby)','🔴 Basic (weak)'],
-    'llm-opt2':        ['🟡 Z kontekstem','🟡 With context'],
-    'llm-opt3':        ['🟢 Z przykładami','🟢 With examples'],
-    'llm-opt4':        ['🔵 Chain-of-Thought','🔵 Chain-of-Thought'],
-    'llm-run':         ['Wyślij prompt →','Send prompt →']
+    'alab-btn':        ['🚀 Otwórz Agent Lab →','🚀 Open Agent Lab →']
   };
   for(var did in demoT) {
     var del = document.getElementById(did);
@@ -553,8 +513,6 @@ function switchLang() {
   }
   var agFeat = document.getElementById('ag-feature');
   if(agFeat) agFeat.placeholder = isEN ? 'e.g. Remote account opening' : 'np. Zdalne otwieranie konta';
-  var llmTopic = document.getElementById('llm-topic');
-  if(llmTopic) llmTopic.placeholder = isEN ? 'e.g. customer churn analysis' : 'np. analiza churnu klientów';
   var expT = {
     'exp-mill': ['Automatyzacja procesów — redukcja nakładu pracy o <strong>2,5 etatu/mies.</strong> i wzrost efektywności operacyjnej.','Process automation — reducing workload by <strong>2.5 FTEs/month</strong> and improving operational efficiency.'],
     'exp-bnp':  ['Optymalizacja zdalnego otwierania konta — skrócenie procesu o <strong>20 sekund</strong>.','Remote account opening optimisation — process shortened by <strong>20 seconds</strong>.'],
@@ -597,7 +555,7 @@ function switchLang() {
 }
 
 // Demo sections collapse
-var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
+var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo'];
 
 // Scroll to a demo section and expand it (used by AI Workflow cards)
 function openDemo(id) {
@@ -609,7 +567,7 @@ function openDemo(id) {
 }
 
 function initDemoToggles() {
-  var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo', 'llm-demo'];
+  var demoSections = ['demo', 'retention-demo', 'rfm-demo', 'agents-demo', 'agent-lab-demo'];
 
   demoSections.forEach(function(id) {
     var section = document.getElementById(id);
@@ -675,66 +633,6 @@ function doToggleExp(btn) {
   btn.childNodes[0].textContent = open?'+ ':'− ';
 }
 
-function runLLMDemo() {
-  var topic = document.getElementById('llm-topic').value.trim();
-  if(!topic) { alert(isEN ? 'Please enter a topic' : 'Wpisz temat'); return; }
-  var tech = document.getElementById('llm-tech').value;
-  var out = document.getElementById('llm-out');
-  var preview = document.getElementById('llm-prompt-preview');
-  var promptText = document.getElementById('llm-prompt-text');
-
-  var prompts = {
-    basic:    topic,
-    context:  'Jesteś doświadczonym analitykiem produktowym w firmie fintech. Twoje analizy są zwięzłe, oparte na danych i zawierają konkretne rekomendacje.\n\nTemat: '+topic,
-    examples: 'Przeanalizuj poniższy temat produktowy.\n\nPrzykład dobrej analizy:\n- Problem: Wysoki churn w segmencie 25-35 lat\n- Przyczyna: Brak funkcji mobilnych\n- Rekomendacja: Priorytet na app redesign, cel: -15% churn w Q2\n\nTeraz przeanalizuj:\n'+topic,
-    cot:      'Przeanalizuj temat krok po kroku:\n1. Najpierw zdefiniuj problem\n2. Zidentyfikuj możliwe przyczyny\n3. Zaproponuj 2-3 hipotezy do przetestowania\n4. Wskaż metryki sukcesu\n\nTemat: '+topic
-  };
-
-  var techLabels = {
-    basic:    isEN ? '🔴 Basic (weak)' : '🔴 Podstawowy (słaby)',
-    context:  isEN ? '🟡 With context' : '🟡 Z kontekstem',
-    examples: isEN ? '🟢 With examples' : '🟢 Z przykładami',
-    cot:      isEN ? '🔵 Chain-of-Thought' : '🔵 Chain-of-Thought'
-  };
-
-  var promptLabel = isEN ? 'Prompt sent to model:' : 'Prompt wysłany do modelu:';
-  document.getElementById('llm-prompt-label').textContent = promptLabel;
-  promptText.textContent = prompts[tech];
-  preview.style.display = 'block';
-
-  out.innerHTML = '<p style="color:var(--c-muted);font-size:13px;padding:1rem 0">⏳ ' + (isEN ? 'Generating...' : 'Generuję...') + '</p>';
-
-  fetch('/.netlify/functions/chat', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      systemKey: 'pm_analysis',
-      messages: [{role:'user', content: prompts[tech]}]
-    })
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(data){
-    var reply = data.content && data.content[0] ? data.content[0].text : '—';
-    var qualityMap = {
-      basic:    {color:'#E24B4A', label: isEN?'Weak prompt — vague, no context':'Słaby prompt — ogólny, brak kontekstu'},
-      context:  {color:'#F59E0B', label: isEN?'Better — model knows its role':'Lepiej — model zna swoją rolę'},
-      examples: {color:'#0F6E56', label: isEN?'Good — examples guide the format':'Dobrze — przykłady wskazują format'},
-      cot:      {color:'#185FA5', label: isEN?'Best — structured step-by-step reasoning':'Najlepiej — ustrukturyzowane myślenie krok po kroku'}
-    };
-    var q = qualityMap[tech];
-    out.innerHTML = '<div style="padding:1rem 0">'
-      + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem">'
-      + '<span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--c-accent)">'+(isEN?'Response':'Odpowiedź')+'</span>'
-      + '<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:'+q.color+'20;color:'+q.color+';font-weight:500">'+techLabels[tech]+'</span>'
-      + '</div>'
-      + '<div style="font-size:13px;color:var(--c-text);line-height:1.7;white-space:pre-wrap;margin-bottom:1rem">'+reply+'</div>'
-      + '<div style="font-size:12px;padding:8px 12px;border-radius:8px;background:'+q.color+'15;color:'+q.color+';border-left:3px solid '+q.color+'">💡 '+q.label+'</div>'
-      + '</div>';
-  })
-  .catch(function(){
-    out.innerHTML = '<p style="color:#E24B4A;font-size:13px;padding:1rem">'+(isEN?'Something went wrong.':'Coś poszło nie tak.')+'</p>';
-  });
-}
 function runAgentDoc(type) {
   var feature = document.getElementById('ag-feature').value.trim();
   if(!feature) { alert(isEN ? 'Please enter a feature name' : 'Wpisz nazwę funkcji'); return; }
